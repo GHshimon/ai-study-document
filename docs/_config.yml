@@ -1,0 +1,12 @@
+# GitHub Pages（Jekyll）の設定
+title: AI勉強会 資料集
+description: AI初心者向けに、Claude Code の使い方、AIが使えるツール、AIでの資料・動画づくり、販売先をカテゴリ別にまとめた資料です。
+lang: ja
+baseurl: /ai-study-document
+updated: 2026年12月
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - README.md

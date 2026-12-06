@@ -1,0 +1,93 @@
+# サイトの目次（カテゴリとページ）
+# ------------------------------------------------------------
+# カテゴリやページを増やすときは、このファイルに追記します。
+#   1. docs/<カテゴリID>/<ページ名>.md を作る（先頭に layout: default と title: を書く）
+#   2. 下にカテゴリ（id / title / icon / description / pages）を追加する
+#      pages の path は .md ではなく「出力後の .html」で書く
+# トップページのカテゴリ一覧・サイドバー・前後リンクは自動で更新されます。
+
+- id: basics
+  title: はじめに・基本用語
+  icon: "🌱"
+  description: Claude Code とは何か、よく出てくる専門用語、インストールから最初の会話まで。
+  pages:
+    - { path: basics/what-is-claude-code.html, title: Claude Code とは }
+    - { path: basics/glossary.html, title: 専門用語集 }
+    - { path: basics/install.html, title: インストールとログイン }
+    - { path: basics/first-session.html, title: 最初のセッションと基本操作 }
+
+- id: features
+  title: 機能ガイド
+  icon: "🧰"
+  description: CLAUDE.md・スラッシュコマンド・スキル・サブエージェント・MCP・フック・プラグインの使い方。
+  pages:
+    - { path: features/overview.html, title: 機能の全体像と使い分け }
+    - { path: features/claude-md.html, title: CLAUDE.md（プロジェクトの説明書） }
+    - { path: features/slash-commands.html, title: スラッシュコマンド }
+    - { path: features/skills.html, title: スキル }
+    - { path: features/subagents.html, title: サブエージェント }
+    - { path: features/mcp.html, title: MCP（外部サービス連携） }
+    - { path: features/hooks.html, title: フック（自動実行） }
+    - { path: features/plugins.html, title: プラグイン }
+    - { path: features/safety.html, title: 権限モードとチェックポイント }
+
+- id: examples
+  title: 活用事例と再現手順
+  icon: "🛠️"
+  description: 初心者でもそのまま真似できる、具体的な使い方と手順。
+  pages:
+    - { path: examples/understand-project.html, title: "事例1: 知らないプロジェクトを読み解く" }
+    - { path: examples/build-web-page.html, title: "事例2: Webページを作って公開する" }
+    - { path: examples/make-a-skill.html, title: "事例3: 繰り返し作業をスキルにする" }
+    - { path: examples/notify-hook.html, title: "事例4: 作業完了を通知で受け取る" }
+    - { path: examples/connect-service.html, title: "事例5: MCPで外部サービスとつなぐ" }
+
+- id: architecture
+  title: システム構成
+  icon: "🏗️"
+  description: Claude Code が裏側でどう動いているか。エージェントループ、コンテキスト、設定ファイルの配置。
+  pages:
+    - { path: architecture/agentic-loop.html, title: エージェントループと全体構成 }
+    - { path: architecture/context.html, title: コンテキストと各機能の読み込み }
+    - { path: architecture/environments.html, title: 実行環境とインターフェース }
+    - { path: architecture/file-layout.html, title: 設定ファイルの置き場所マップ }
+
+- id: ai-tools
+  title: AIが使えるツール
+  icon: "🔌"
+  description: MCP・CLI・ブラウザ操作・コンピューターユーズの仕組みと使い方。
+  pages:
+    - { path: ai-tools/overview.html, title: 全体像と選び方 }
+    - { path: ai-tools/mcp.html, title: MCP接続 }
+    - { path: ai-tools/cli.html, title: CLIコントロール }
+    - { path: ai-tools/browser.html, title: ブラウザ操作 }
+    - { path: ai-tools/computer-use.html, title: コンピューターユーズ }
+    - { path: ai-tools/safety.html, title: 安全対策 }
+
+- id: making-docs
+  title: AIで資料を作る
+  icon: "📝"
+  description: 丸投げ・CLI・NotebookLM連携の3パターン。
+  pages:
+    - { path: making-docs/overview.html, title: AIで資料を作る3つのパターン }
+    - { path: making-docs/chat-delegation.html, title: パターン① AIに丸投げする }
+    - { path: making-docs/cli-workflow.html, title: パターン② CLI（Claude Code）で作る }
+    - { path: making-docs/notebooklm.html, title: パターン③ NotebookLMと連携する }
+
+- id: making-video
+  title: AIで動画を作る
+  icon: "🎬"
+  description: 映像生成・アバター・解説動画・コードで作る動画。
+  pages:
+    - { path: making-video/overview.html, title: AIで動画を作る4つのタイプ }
+    - { path: making-video/tools.html, title: 動画AIツールと料金 }
+    - { path: making-video/workflows.html, title: 動画づくりの再現手順 }
+
+- id: selling
+  title: AIコンテンツを売る
+  icon: "💰"
+  description: 販売先・手数料・AI規約・著作権。
+  pages:
+    - { path: selling/overview.html, title: AIで作ったコンテンツの売り場マップ }
+    - { path: selling/platforms.html, title: 販売先ごとの手数料とAIルール }
+    - { path: selling/rules-and-caveats.html, title: 著作権・規約の注意点 }

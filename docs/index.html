@@ -1,0 +1,26 @@
+---
+layout: default
+title: トップ
+---
+<div class="hero">
+  <h1>AI勉強会 資料集</h1>
+  <p class="lead">AI初心者の方に向けて、Claude Code の専門用語・機能・活用事例・システム構成から、AIが使えるツールの仕組み、AIでの資料づくり・動画づくり、作ったものの販売先までを、カテゴリ別にまとめた資料です。</p>
+</div>
+
+<blockquote>
+  <p><strong>おすすめの読み方：</strong>はじめての方は「はじめに・基本用語」→「機能ガイド」の順に読み、実際に手を動かしたくなったら「活用事例と再現手順」へ。仕組みを知りたくなったら「システム構成」と「AIが使えるツール」、作ったものを形にしたい・届けたいときは「AIで資料を作る」以降を読んでください。</p>
+</blockquote>
+
+<div class="cat-grid">
+{%- for cat in site.data.nav %}
+  <section class="cat-card" id="{{ cat.id }}">
+    <h2>{{ cat.icon }} {{ cat.title }}</h2>
+    <p>{{ cat.description }}</p>
+    <ol>
+    {%- for p in cat.pages %}
+      <li><a href="{{ p.path | prepend: '/' | relative_url }}">{{ p.title }}</a></li>
+    {%- endfor %}
+    </ol>
+  </section>
+{%- endfor %}
+</div>
