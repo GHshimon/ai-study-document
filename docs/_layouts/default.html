@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ja' }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- assign here = page.url | remove_first: "/" -%}
+{%- if here == "" -%}{%- assign here = "index.html" -%}{%- endif -%}
+<title>{% if page.title and here != "index.html" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+{%- comment -%} 現在のページの位置と前後のページを nav.yml から求める {%- endcomment -%}
+{%- assign cur_cat = nil -%}{%- assign prev = nil -%}{%- assign next = nil -%}
+{%- assign found = false -%}{%- assign last = nil -%}
+{%- for cat in site.data.nav -%}
+  {%- for p in cat.pages -%}
+    {%- if found and next == nil -%}{%- assign next = p -%}{%- endif -%}
+    {%- if p.path == here -%}{%- assign cur_cat = cat -%}{%- assign prev = last -%}{%- assign found = true -%}{%- endif -%}
+    {%- assign last = p -%}
+  {%- endfor -%}
+{%- endfor -%}
+<header class="site-header">
+  <button class="nav-toggle" type="button" aria-label="メニューを開く" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="目次">
+    <a class="side-home{% if here == 'index.html' %} active{% endif %}" href="{{ '/' | relative_url }}">🏠 トップ</a>
+    {%- for cat in site.data.nav %}
+    <details{% if cur_cat == nil or cur_cat.id == cat.id %} open{% endif %}>
+      <summary>{{ cat.icon }} {{ cat.title }}</summary>
+      <ul>
+        {%- for p in cat.pages %}
+        <li><a href="{{ p.path | prepend: '/' | relative_url }}"{% if p.path == here %} class="active" aria-current="page"{% endif %}>{{ p.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </details>
+    {%- endfor %}
+  </nav>
+  <main>
+    {%- if cur_cat %}
+    <p class="breadcrumb"><a href="{{ '/' | relative_url }}">トップ</a> / <a href="{{ '/' | relative_url }}#{{ cur_cat.id }}">{{ cur_cat.title }}</a></p>
+    {%- endif %}
+    <article class="content">
+      {%- if page.title and here != "index.html" %}
+      <h1>{{ page.title }}</h1>
+      {%- endif %}
+      {{ content }}
+    </article>
+    {%- if cur_cat %}
+    <div class="pager">
+      {%- if prev %}<a class="prev" href="{{ prev.path | prepend: '/' | relative_url }}"><small>← 前へ</small><span>{{ prev.title }}</span></a>{% else %}<span></span>{% endif %}
+      {%- if next %}<a class="next" href="{{ next.path | prepend: '/' | relative_url }}"><small>次へ →</small><span>{{ next.title }}</span></a>{% endif %}
+    </div>
+    {%- endif %}
+    <footer class="site-footer">
+      この資料は学習用の非公式まとめです（{{ site.updated }}時点の情報）。AIのツールやサービスは頻繁に更新されるため、最新情報は各ページの出典や
+      <a href="https://code.claude.com/docs/ja/overview" target="_blank" rel="noopener">Claude Code 公式ドキュメント</a> などで確認してください。
+    </footer>
+  </main>
+</div>
+</body>
+</html>
